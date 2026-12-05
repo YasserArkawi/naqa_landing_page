@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
 import { Facebook, Globe, Instagram, Mail, MessageCircle, Phone, Radio, Send } from 'lucide-react';
+import { usePublicApi } from '../publicApi';
 
 const icons = {
   phone: Phone,
@@ -7,6 +7,8 @@ const icons = {
   email: Mail,
   whatsapp_channel: Radio,
   telegram_channel: Send,
+  whatsapp_group: MessageCircle,
+  telegram_group: Send,
   facebook: Facebook,
   instagram: Instagram,
   social: Globe,
@@ -20,15 +22,6 @@ type Contact = {
 };
 
 type ContactGroups = { direct: Contact[]; follow: Contact[] };
-
-const contactApiPath = '/api/contact-information';
-
-function contactApiUrl() {
-  const configuredUrl = import.meta.env.VITE_CONTACT_API_URL?.trim();
-  const url = new URL(configuredUrl || 'https://app.naqa.me', window.location.origin);
-  if (url.pathname === '/') url.pathname = contactApiPath;
-  return url;
-}
 
 function isContact(item: unknown, types: string[]): item is Contact {
   if (typeof item !== 'object' || item === null) return false;
@@ -48,54 +41,14 @@ function readGroups(data: unknown): ContactGroups {
   if (!Array.isArray(direct) || !Array.isArray(follow)) throw new Error('Invalid contact groups');
   return {
     direct: direct.filter((item) => isContact(item, ['phone', 'whatsapp', 'email'])),
-    follow: follow.filter((item) => isContact(item, ['whatsapp_channel', 'telegram_channel', 'facebook', 'instagram', 'social'])),
+    follow: follow.filter((item) => isContact(item, [
+      'whatsapp_channel', 'telegram_channel', 'whatsapp_group', 'telegram_group', 'facebook', 'instagram', 'social',
+    ])),
   };
 }
 
 export default function ContactInformation() {
-  const [contacts, setContacts] = useState<ContactGroups | null>(null);
-  const [unavailable, setUnavailable] = useState(false);
-
-  useEffect(() => {
-    let activeRequest: AbortController | undefined;
-
-    async function load() {
-      activeRequest?.abort();
-      const request = new AbortController();
-      activeRequest = request;
-      const timeout = window.setTimeout(() => request.abort(), 5000);
-      try {
-        const response = await fetch(contactApiUrl(), {
-          signal: request.signal,
-          credentials: 'omit',
-          cache: 'no-store',
-          headers: { Accept: 'application/json' },
-        });
-        if (!response.ok) throw new Error('Contact request failed');
-        const groups = readGroups(await response.json());
-        if (activeRequest === request) {
-          setContacts(groups);
-          setUnavailable(false);
-        }
-      } catch {
-        if (activeRequest === request) {
-          setContacts(null);
-          setUnavailable(true);
-        }
-      } finally {
-        window.clearTimeout(timeout);
-      }
-    }
-
-    void load();
-    window.addEventListener('focus', load);
-    return () => {
-      window.removeEventListener('focus', load);
-      const request = activeRequest;
-      activeRequest = undefined;
-      request?.abort();
-    };
-  }, []);
+  const { data: contacts, unavailable } = usePublicApi('contact-information', readGroups);
 
   if (!contacts?.direct.length && !contacts?.follow.length) {
     return (
@@ -119,7 +72,7 @@ function ContactGroup({ title, contacts, follow = false }: { title: string; cont
   return (
     <section>
       <h2 className="mb-3 text-lg font-semibold text-white">{title}</h2>
-      {follow && <p className="mb-3 text-sm text-brand-100">تابع قنواتنا وصفحاتنا لمعرفة مواعيد رحلات الجمع القادمة وآخر أخبار نقاء.</p>}
+      {follow && <p className="mb-3 text-sm text-brand-100">تابع قنواتنا وصفحاتنا ومجموعاتنا لمعرفة مواعيد رحلات الجمع القادمة وآخر أخبار نقاء.</p>}
       <ul className="grid gap-2">
         {contacts.map(({ type, href, display, label }, index) => {
           const Icon = icons[type];

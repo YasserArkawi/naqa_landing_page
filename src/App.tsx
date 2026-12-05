@@ -6,6 +6,7 @@ import Benefits from './components/Benefits';
 import Services from './components/Services';
 import HowItWorks from './components/HowItWorks';
 import Vision from './components/Vision';
+import Partners from './components/Partners';
 import Footer from './components/Footer';
 
 export default function App() {
@@ -20,6 +21,7 @@ export default function App() {
           <Services />
           <HowItWorks />
           <Vision />
+          <Partners />
         </main>
         <Footer />
       </div>

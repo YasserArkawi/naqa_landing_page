@@ -1,5 +1,5 @@
-﻿import { ArrowLeft, Box, Recycle, Sparkles } from 'lucide-react';
-import heroImage from '../assets/recycling.webp';
+﻿import { ArrowLeft, Box, Sparkles } from 'lucide-react';
+import heroImage from '../assets/naqa-recycling-points.jpeg';
 
 export default function Hero() {
   return (
@@ -32,14 +32,7 @@ export default function Hero() {
           </div>
 
           <div className="hero-visual">
-            <img src={heroImage} alt="فرز البلاستيك وإعادة التدوير" width="1200" height="900" fetchPriority="high" />
-            <div className="hero-points">
-              <span className="icon-tile"><Recycle size={24} aria-hidden="true" /></span>
-              <div>
-                <p className="text-lg font-bold">نظام نقاط</p>
-                <p className="text-sm text-gray-600">نقاط مقابل المواد القابلة لإعادة التدوير</p>
-              </div>
-            </div>
+            <img src={heroImage} alt="نظام نقاء للنقاط مقابل المواد القابلة لإعادة التدوير" width="1200" height="896" fetchPriority="high" />
           </div>
         </div>
       </div>

@@ -16,7 +16,7 @@ export default function HowItWorks() {
     {
       icon: TrendingUp,
       title: "3. اربح النقاط",
-      desc: "يتم تحويل النقاط فوراً لمحفظتك بناءً على وزن ونوع وحالة البلاستيك المفروز."
+      desc: "يتم تحويل النقاط فوراً لمحفظتك بناءً على وزن ونوع وحالة المادة المفروزة."
     },
     {
       icon: Gift,
@@ -32,7 +32,7 @@ export default function HowItWorks() {
         <div className="text-center section-heading">
           <span className="text-brand-500 font-bold tracking-wider text-sm uppercase">للأفراد والعائلات</span>
           <h2 className="text-3xl font-bold sm:text-4xl mt-2">كيف تشترك مع "نقاء" وتبدأ بالربح؟</h2>
-          <p className="mt-4 text-gray-400 text-lg max-w-2xl mx-auto">ساعدنا في حماية البيئة. خطوات بسيطة تحوّل نفاياتك إلى قيمة حقيقية.</p>
+          <p className="mt-4 text-gray-400 text-lg max-w-2xl mx-auto">ساعدنا في حماية البيئة. خطوات بسيطة تحوّل العبء إلى قيمة حقيقية.</p>
           <a href="https://app.naqa.me" className="button button-outline mt-6">
             اشترك الآن
           </a>
